@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Career Bridez</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+      // IMPORTANT: Replace this placeholder value with your actual Supabase Anon Key
+      window.SUPABASE_CONFIG = {
+        URL: 'https://zpwvwrvmamvllvseawql.supabase.co',
+        ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indzcm1kdW10aWdqaXhreWh2cG5uIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjE2Nzc3NzYsImV4cCI6MjA3NzI1Mzc3Nn0.I3_sib1SRyDr_bZREAjbksupqMQDDkQ3Izl1th-Y_vY'
+      };
+
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            colors: {
+              'brand-bg': '#F9F9FB',
+              'brand-surface': '#FFFFFF',
+              'brand-primary': '#1D1D1F',
+              'brand-secondary': '#6E6E73',
+              'brand-accent': '#007AFF',
+              'brand-accent-light': '#0A84FF',
+              'brand-gradient-purple': '#BF5AF2',
+              'brand-border': '#E5E5E5',
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      @keyframes animated-gradient {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+      .animated-gradient-border {
+        position: relative;
+        border: 2px solid transparent;
+        background-clip: padding-box;
+        border-radius: 1.25rem; /* Corresponds to rounded-2xl */
+      }
+      .animated-gradient-border::before {
+        content: '';
+        position: absolute;
+        top: 0; right: 0; bottom: 0; left: 0;
+        z-index: -1;
+        margin: -2px;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #007AFF, #BF5AF2, #007AFF);
+        background-size: 200% 200%;
+        animation: animated-gradient 3s ease infinite;
+      }
+      @keyframes aurora {
+        0% { transform: translate(-50%, -50%) rotate(0deg) scale(1.2); }
+        50% { transform: translate(-50%, -50%) rotate(180deg) scale(1.5); }
+        100% { transform: translate(-50%, -50%) rotate(360deg) scale(1.2); }
+      }
+      .aurora-blur {
+        animation: aurora 20s infinite linear;
+        filter: blur(100px);
+        opacity: 0.3;
+      }
+       @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+        100% { transform: translateY(0px); }
+      }
+      .animate-float {
+        animation: float 6s ease-in-out infinite;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "@supabase/supabase-js": "https://aistudiocdn.com/@supabase/supabase-js@^2.76.1"
+  }
+}
+</script>
+</head>
+  <body class="bg-brand-bg text-brand-primary font-sans">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
